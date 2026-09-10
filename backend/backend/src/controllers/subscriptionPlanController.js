@@ -684,9 +684,13 @@ exports.getSubscriptionStatus = async (req, res) => {
         _id: clinic._id,
         name: clinic.name,
         contactEmail: clinic.contactEmail,
-        subscriptionStatus: clinic.subscriptionStatus,
+        // The tracker is the source of truth for trial/payment state. Clinic
+        // records default to ACTIVE when created, which otherwise prevents the
+        // client from seeing an active TRIAL and showing its upgrade popup.
+        subscriptionStatus: subscription.status,
         subscriptionType: clinic.subscriptionType,
         expiryDate: clinic.expiryDate,
+        remainingTrialDays,
       },
       subscription,
       remainingTrialDays,

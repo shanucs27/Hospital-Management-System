@@ -334,6 +334,15 @@ export default function Login() {
         localStorage.setItem("role", normalizeRole(verifyRes.data.role || role));
         localStorage.setItem("availableRoles", JSON.stringify(verifyRes.data.roles || [verifyRes.data.role || role]));
 
+        // A fresh Clinic Admin login must be allowed to show the active-trial
+        // payment prompt, even when this browser tab was used before.
+        if (normalizeRole(verifyRes.data.role || role) === "CLINIC_ADMIN") {
+          sessionStorage.removeItem("trial-popup");
+          Object.keys(sessionStorage)
+            .filter((key) => key.startsWith("trial-popup:"))
+            .forEach((key) => sessionStorage.removeItem(key));
+        }
+
         // =========== FORCE PASSWORD LOGIC ===========
         if (verifyRes.data?.requiresPasswordReset) {
           localStorage.setItem("passwordResetRequired", "true");

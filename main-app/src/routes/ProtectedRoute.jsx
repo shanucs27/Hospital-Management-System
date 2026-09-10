@@ -1,18 +1,16 @@
 import { Navigate, useLocation } from "react-router-dom";
 import API from "../shared/api/axios";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { normalizeRole } from "../shared/utils/roleRedirects";
 import TrialPaymentModal from "../modules/billingModule/components/TrialPaymentModal";
-import { getSubscriptionStatus } from "../modules/clinicadmin/api/subscriptionApi"
 
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
     const location = useLocation();
     const token = localStorage.getItem("token");
     const rawRole = localStorage.getItem("role");
-    const navigate = useNavigate();
     const normalizedRole = normalizeRole(rawRole) || null;
+    const forceTrialPopup = location.state?.forceTrialPopup;
     const [loading, setLoading] = useState(true);
     const [subscriptionData, setSubscriptionData] = useState(null);
     const [remainingTrialDays, setRemainingTrialDays] = useState(0);
@@ -42,9 +40,13 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
                 setSubscriptionData(data);
                 setRemainingTrialDays(data?.data?.remainingTrialDays ?? 0);
 
+                // Tie the dismissal flag to the active login token. A single
+                // generic key made a popup dismissed in an earlier login stay
+                // dismissed when the same browser tab was used to log in again.
+                const trialPopupKey = `trial-popup:${token}`;
                 const shouldShowPopup =
-                    location.state?.forceTrialPopup ||
-                    !sessionStorage.getItem("trial-popup");
+                    forceTrialPopup ||
+                    !sessionStorage.getItem(trialPopupKey);
 
                 if (
                     data?.data?.subscriptionStatus === "TRIAL" &&
@@ -52,7 +54,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
                 ) {
                     setShowTrialPopup(true);
 
-                    sessionStorage.setItem("trial-popup", "true");
+                    sessionStorage.setItem(trialPopupKey, "true");
                 }
 
             } catch (err) {
@@ -71,7 +73,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
         };
 
         checkSubscription();
-    }, [token, normalizedRole]);
+    }, [token, normalizedRole, forceTrialPopup]);
 
     if (loading) {
         return <div>Loading...</div>;
