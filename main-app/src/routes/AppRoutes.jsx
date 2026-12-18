@@ -11,6 +11,7 @@ import Payment from "../modules/billingModule/pages/PaymentPage";
 import PaymentSucess from "../modules/billingModule/pages/PaymentSuccess";
 import PaymentFailure from "../modules/billingModule/pages/PaymentFailed";
 import ComingSoon from "../modules/clinicadmin/pages/pet-owner/ComingSoon";
+import HimsWorkspace from "../modules/clinicadmin/pages/HimsWorkspace";
 
 
 function AppRoutes() {
@@ -29,6 +30,7 @@ function AppRoutes() {
 
             <Route path="/change-password" element={<ChangePassword />} />
             <Route path="/coming-soon" element={<ComingSoon />} />
+            <Route path="/workspace" element={<HimsWorkspace />} />
 
             <Route path="/unauthorized" element={<div />} />
 
