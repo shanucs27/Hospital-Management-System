@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://main-app-lyart.vercel.app/">🌐 Live Demo</a> •
   <a href="https://github.com/shanucs27/Hospital-Management-System">💻 GitHub Repository</a>
 </p>
 
@@ -44,18 +45,17 @@ It follows a structured application architecture with separate frontend and back
 - Organize operational information.
 - Support efficient administrative processes.
 
-*Note: These are intended functional areas. Update this section to match the features actually implemented in your application.*
+*Note: Update these functional areas to reflect the features actually implemented in your application.*
 
 ## 🛠️ Technology Stack
-
-The repository is organized into separate application directories:
 
 | Component | Directory |
 |---|---|
 | Backend Application | `backend/backend/` |
 | Main Application | `main-app/` |
+| Deployment | Vercel |
 
-Add the exact programming languages, frameworks, database, and libraries used in each directory after verifying the project dependencies.
+Add the exact programming languages, frameworks, database, and libraries used in each directory.
 
 ## 🏗️ Project Structure
 
@@ -88,8 +88,6 @@ cd Hospital-Management-System
 
 ### 3. Set Up the Backend
 
-Navigate to the backend directory:
-
 ```bash
 cd backend/backend
 ```
@@ -100,7 +98,7 @@ Configure the required environment variables and start the backend using its con
 
 ### 4. Set Up the Frontend
 
-Open another terminal and navigate to:
+Open another terminal:
 
 ```bash
 cd Hospital-Management-System/main-app
@@ -111,6 +109,12 @@ Install dependencies using the package manager specified by the frontend project
 Start the frontend using its configured development command.
 
 *Refer to the individual project configuration files for exact commands and environment variables.*
+
+## 🌐 Live Deployment
+
+<https://main-app-lyart.vercel.app/>
+
+The main application is deployed using Vercel.
 
 ## 🎯 Project Objectives
 
@@ -140,6 +144,7 @@ B.Tech CSE — Data Science & Big Data
 - GitHub: [@shanucs27](https://github.com/shanucs27)
 - Portfolio: [Personal Portfolio](https://shanu-kumar-portfolio.vercel.app/)
 - Repository: [Hospital Management System](https://github.com/shanucs27/Hospital-Management-System)
+- Live Demo: [Explore Hospital Management System](https://main-app-lyart.vercel.app/)
 
 ---
 
